@@ -15,7 +15,17 @@
     "Olimpíadas Escolares",
     "Língua Inglesa"
   ],
-  "experiencia": [],
+  "experiencia": [
+    {
+      "empresa": "Projeto Pessoal — Roblox Studio",
+      "periodo": "Projeto Independente",
+      "local": "Ananindeua - PA",
+      "cargo": "Criador e Desenvolvedor de Jogo",
+      "descricao": [
+        "Criação e desenvolvimento do jogo \"Afro Gubby Obby\" utilizando o Roblox Studio"
+      ]
+    }
+  ],
   "formacao": [
     {
       "nivel": "Ensino Fundamental — 8º ano (cursando)",
