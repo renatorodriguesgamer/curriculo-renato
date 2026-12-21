@@ -1,6 +1,6 @@
 {
   "nome": "RENATO DA COSTA RODRIGUES",
-  "cargo": "Atendimento ao Cliente | Operadora de Caixa | Serviços Gerais",
+  "cargo": "Estudante do Ensino Fundamental | Destaque em Matemática | Inglês",
   "contato": {
     "telefones": [
       "(91) 98061-2987"
@@ -9,61 +9,46 @@
     "linkedin": "linkedin.com/in/renatocostarodrigues",
     "localizacao": "Rua Santa Maria, 316, Guanabara, Ananindeua/PA"
   },
-  "resumo": "Profissional dedicada e proativa, com experiência em atendimento ao cliente, operação de caixa e organização de ambientes comerciais. Possuo habilidades em comunicação, trabalho em equipe e resolução de problemas. Busco oportunidades para contribuir com o crescimento da empresa, aplicando minha experiência prática e disposição para novos aprendizados.",
+  "resumo": "Estudante do 8º ano do Ensino Fundamental na Escola Estadual de Ensino Fundamental Senador Álvaro Adolfo, em Ananindeua/PA. Possuo grande interesse e facilidade na área de Matemática, tendo sido semifinalista duas vezes no concurso Matematicando (2018 e 2019) e conquistado Menção Honrosa na Olimpíada Brasileira de Matemática das Escolas Públicas (OBMEP) em 2026. Também estudo Inglês no Aslan Mauriti, em Belém/PA, atualmente no 3º nível.",
   "areaAtuacao": [
-    "Atendimento ao Cliente",
-    "Operação de Caixa",
-    "Serviços Gerais e Limpeza",
-    "Preparação de Alimentos e Bebidas"
+    "Matemática",
+    "Olimpíadas Escolares",
+    "Língua Inglesa"
   ],
-  "areaAtuacao": [
-    "Atendente de Lanchonete",
-    "Diarista"
-  ],
-  "experiencia": [
-    {
-      "empresa": "Lanchonete Imperial",
-      "periodo": "2026",
-      "local": "Ananindeua - PA",
-      "cargo": "Atendente e Operadora de Caixa",
-      "descricao": [
-        "Atendimento ao público com cordialidade e agilidade, garantindo a satisfação do cliente",
-        "Operação de caixa registradora, controle de pagamentos e fechamento diário",
-        "Preparação de bebidas (sucos, cafés, vitaminas) e lanches (mistos, frituras diversas)",
-        "Organização, higienização e manutenção do ambiente conforme normas sanitárias"
-      ]
-    }
-  ],
+  "experiencia": [],
   "formacao": [
     {
-      "nivel": "Ensino Médio Completo",
-      "instituicao": "EEEM Ramiro Olavo",
-      "conclusao": "2025",
+      "nivel": "Ensino Fundamental — 8º ano (cursando)",
+      "instituicao": "Escola Estadual de Ensino Fundamental Senador Álvaro Adolfo",
+      "conclusao": "Cursando",
       "local": "Ananindeua - PA"
     }
   ],
   "cursos": [
     {
-      "nome": "Informática - Pacote Office",
-      "instituicao": "Inform&C Ltda Me",
-      "periodo": "Jan/2002 a Nov/2002",
-      "cargaHoraria": "11 horas"
+      "nome": "Inglês — 3º nível (cursando)",
+      "instituicao": "Aslan Mauriti",
+      "periodo": "Cursando",
+      "cargaHoraria": "Belém - PA"
     },
     {
-      "nome": "Secretariado",
-      "instituicao": "Centro Social Santo Agostinho",
-      "periodo": "Mar/2007",
+      "nome": "Menção Honrosa — Olimpíada Brasileira de Matemática das Escolas Públicas (OBMEP)",
+      "instituicao": "OBMEP",
+      "periodo": "2026",
+      "cargaHoraria": ""
+    },
+    {
+      "nome": "Concurso Matematicando — Semifinalista (2x)",
+      "instituicao": "Matematicando",
+      "periodo": "2018 e 2019",
       "cargaHoraria": ""
     }
   ],
   "competencias": [
-    "Comunicação clara e objetiva",
-    "Organização e gestão do tempo",
-    "Trabalho em equipe",
-    "Proatividade e iniciativa",
-    "Operação de caixa",
-    "Preparação de alimentos",
-    "Higienização e limpeza"
+    "Raciocínio lógico e Matemática",
+    "Dedicação aos estudos",
+    "Resolução de problemas",
+    "Inglês (em formação — 3º nível)"
   ],
   "informacoesAdicionais": {
     "documentacao": "Documentação completa e em ordem",
