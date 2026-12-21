@@ -10,22 +10,11 @@ const app = document.getElementById('app');
 // Carregar dados do JSON
 async function loadData() {
   try {
-    // Tenta carregar do localStorage primeiro (dados salvos localmente)
-    const storedData = localStorage.getItem('curriculo-renato-data');
-    
-    if (storedData) {
-      currentData = JSON.parse(storedData);
-      console.log('Dados carregados do localStorage');
-    } else {
-      // Se não houver dados locais, carrega do data.json
-      const response = await fetch('./data.json');
-      if (!response.ok) {
-        throw new Error('Erro ao carregar data.json');
-      }
-      currentData = await response.json();
-      console.log('Dados carregados do data.json');
+    const response = await fetch('./data.json');
+    if (!response.ok) {
+      throw new Error('Erro ao carregar data.json');
     }
-    
+    currentData = await response.json();
     render();
   } catch (error) {
     console.error('Erro ao carregar dados:', error);
@@ -470,7 +459,7 @@ function renderEditForm() {
           <div class="form-group formacao-item" data-index="${index}">
             <div class="form-actions">
               <label>Formação ${index + 1}</label>
-              <button type="button" class="remove-item-btn" data-action="remove-formacao" data-index="${index}">Remover</button>
+              <button type="button" class="remove-item-btn" onclick="removeFormacao(${index})">Remover</button>
             </div>
             <input type="text" class="edit-formacao-nivel" value="${form.nivel}" placeholder="Nível de formação">
             <input type="text" class="edit-formacao-instituicao" value="${form.instituicao}" placeholder="Instituição">
@@ -479,7 +468,7 @@ function renderEditForm() {
           </div>
         `).join('')}
       </div>
-      <button type="button" class="add-item-btn" data-action="add-formacao">+ Adicionar Formação</button>
+      <button type="button" class="add-item-btn" onclick="addFormacao()">+ Adicionar Formação</button>
     </div>
   `;
 
@@ -492,7 +481,7 @@ function renderEditForm() {
           <div class="form-group experiencia-item" data-index="${index}">
             <div class="form-actions">
               <label>Experiência ${index + 1}</label>
-              <button type="button" class="remove-item-btn" data-action="remove-experiencia" data-index="${index}">Remover</button>
+              <button type="button" class="remove-item-btn" onclick="removeExperiencia(${index})">Remover</button>
             </div>
             <input type="text" class="edit-experiencia-empresa" value="${exp.empresa}" placeholder="Empresa">
             <input type="text" class="edit-experiencia-periodo" value="${exp.periodo}" placeholder="Período">
@@ -502,7 +491,7 @@ function renderEditForm() {
           </div>
         `).join('')}
       </div>
-      <button type="button" class="add-item-btn" data-action="add-experiencia">+ Adicionar Experiência</button>
+      <button type="button" class="add-item-btn" onclick="addExperiencia()">+ Adicionar Experiência</button>
     </div>
   `;
 
@@ -515,7 +504,7 @@ function renderEditForm() {
           <div class="form-group curso-item" data-index="${index}">
             <div class="form-actions">
               <label>Curso ${index + 1}</label>
-              <button type="button" class="remove-item-btn" data-action="remove-curso" data-index="${index}">Remover</button>
+              <button type="button" class="remove-item-btn" onclick="removeCurso(${index})">Remover</button>
             </div>
             <input type="text" class="edit-curso-nome" value="${curso.nome}" placeholder="Nome do curso">
             <input type="text" class="edit-curso-instituicao" value="${curso.instituicao}" placeholder="Instituição">
@@ -524,22 +513,11 @@ function renderEditForm() {
           </div>
         `).join('')}
       </div>
-      <button type="button" class="add-item-btn" data-action="add-curso">+ Adicionar Curso</button>
+      <button type="button" class="add-item-btn" onclick="addCurso()">+ Adicionar Curso</button>
     </div>
   `;
 
   form.innerHTML = formHTML;
-
-  // Adicionar event listeners para os botões
-  const removeButtons = form.querySelectorAll('.remove-item-btn');
-  removeButtons.forEach(btn => {
-    btn.addEventListener('click', handleRemoveClick);
-  });
-
-  const addButtons = form.querySelectorAll('.add-item-btn');
-  addButtons.forEach(btn => {
-    btn.addEventListener('click', handleAddClick);
-  });
 }
 
 // Funções auxiliares para manipulação da formação
@@ -589,34 +567,8 @@ function addCurso() {
   renderEditForm();
 }
 
-// Funções para tratar cliques nos botões
-function handleRemoveClick(event) {
-  const action = event.target.dataset.action;
-  const index = parseInt(event.target.dataset.index);
-  
-  if (action === 'remove-formacao') {
-    removeFormacao(index);
-  } else if (action === 'remove-experiencia') {
-    removeExperiencia(index);
-  } else if (action === 'remove-curso') {
-    removeCurso(index);
-  }
-}
-
-function handleAddClick(event) {
-  const action = event.target.dataset.action;
-  
-  if (action === 'add-formacao') {
-    addFormacao();
-  } else if (action === 'add-experiencia') {
-    addExperiencia();
-  } else if (action === 'add-curso') {
-    addCurso();
-  }
-}
-
 // Salvar alterações
-async function saveEdits() {
+function saveEdits() {
   try {
     // Atualizar dados do currentData com os valores do formulário
     currentData.nome = document.getElementById('edit-nome').value.trim();
@@ -664,16 +616,15 @@ async function saveEdits() {
       cargaHoraria: el.querySelector('.edit-curso-cargaHoraria').value.trim()
     }));
 
-    // Salvar no localStorage (para uso local imediato)
+    // Salvar no localStorage (para uso local)
     localStorage.setItem('curriculo-renato-data', JSON.stringify(currentData));
 
-    alert('Alterações salvas com sucesso!\n\nAs alterações estão visíveis agora na tela.');
-
-    // Recarregar o currículo para mostrar as alterações
+    // Exibir mensagem e recarregar
+    alert('Currículo atualizado com sucesso!');
     loadData();
   } catch (error) {
     console.error('Erro ao salvar:', error);
-    alert('Erro ao salvar as alterações: ' + error.message + '\n\nTente novamente.');
+    alert('Erro ao salvar as alterações. Verifique os dados e tente novamente.');
   }
 }
 
